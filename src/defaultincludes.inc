@@ -15,10 +15,11 @@ register_shutdown_function(function () {
   }
 });
 
-// KTH (tillgänglighet): flaggbilderna i rum/texter som ligger i databasen saknar alt-text.
-// Komplettera i utdata; bara bilder med exakt dessa filnamn och utan alt berörs.
+// KTH (tillgänglighet): flaggbilderna i rum/texter som ligger i databasen saknar alt-attribut.
+// Texten bredvid säger redan språket, så flaggan är dekorativ (alt=""; annars "redundant alternative text").
+// Bara bilder med exakt dessa filnamn och utan alt berörs.
 ob_start(function ($html) {
-  static $alts = array('sv_SE.png' => 'Svenska', 'en_UK.png' => 'English');
+  static $alts = array('sv_SE.png' => '', 'en_UK.png' => '');
   if (!is_string($html) || strpos($html, 'images/') === FALSE) {
     return $html;
   }

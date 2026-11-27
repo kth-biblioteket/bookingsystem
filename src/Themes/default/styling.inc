@@ -9,7 +9,7 @@
 
 $color_sand	= "#e6e1dd";
 $color_blue_kth	= "#004791";
-$color_blue_sky	= "#6298d2";
+$color_blue_sky	= "#3a72ae";
 $color_blue_marine= "#08004f";
 $color_blue_light = "#e0edfc";
 $color_blue_digital	= "#221dd9";
