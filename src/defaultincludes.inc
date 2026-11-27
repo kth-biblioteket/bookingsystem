@@ -15,6 +15,20 @@ register_shutdown_function(function () {
   }
 });
 
+// KTH (tillgänglighet): flaggbilderna i rum/texter som ligger i databasen saknar alt-text.
+// Komplettera i utdata; bara bilder med exakt dessa filnamn och utan alt berörs.
+ob_start(function ($html) {
+  static $alts = array('sv_SE.png' => 'Svenska', 'en_UK.png' => 'English');
+  if (!is_string($html) || strpos($html, 'images/') === FALSE) {
+    return $html;
+  }
+  foreach ($alts as $file => $alt) {
+    $html = preg_replace('/<img\s+src="images\/' . preg_quote($file, '/') . '"\s*>/i',
+                         '<img src="images/' . $file . '" alt="' . $alt . '">', $html);
+  }
+  return $html;
+});
+
 require_once "lib/autoload.inc";
 require "grab_globals.inc.php";
 require_once "systemdefaults.inc.php";
