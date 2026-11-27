@@ -518,6 +518,7 @@ function create_field_entry_rooms($disabled=FALSE)
   {
     $attributes = array();
     $attributes[] = 'style="display: none"';
+    $attributes[] = 'aria-label="' . htmlspecialchars(get_vocab('rooms')) . '"';  // KTH tillgänglighet
     // Put in some data about the area for use by the JavaScript
     $attributes[] = 'data-enable_periods='           . (($areas[$a]['enable_periods']) ? 1 : 0);
     $attributes[] = 'data-default_duration='         . ((isset($areas[$a]['default_duration']) && ($areas[$a]['default_duration'] != 0)) ? $areas[$a]['default_duration'] : SECONDS_PER_HOUR);
@@ -2027,7 +2028,8 @@ if (($edit_type == "series") && $repeats_allowed)
       $params = array('name'       => 'month_absolute',
                       'value'      => $month_absolute,
                       'options'    => $options,
-                      'disabled'   => $disabled);
+                      'disabled'   => $disabled,
+                      'attributes' => array('aria-label="' . htmlspecialchars(get_vocab('a11y_month_day')) . '"'));
       generate_select($params);
       echo "</fieldset>\n";
       
@@ -2052,7 +2054,8 @@ if (($edit_type == "series") && $repeats_allowed)
                       'value'       => $month_relative_ord,
                       'disabled'    => $disabled,
                       'options'     => $options,
-                      'force_assoc' => TRUE);
+                      'force_assoc' => TRUE,
+                      'attributes'  => array('aria-label="' . htmlspecialchars(get_vocab('a11y_month_ord')) . '"'));
       generate_select($params);
       
       $options = array();
@@ -2061,10 +2064,11 @@ if (($edit_type == "series") && $repeats_allowed)
         $i_offset = ($i + $weekstarts)%7;
         $options[$RFC_5545_days[$i_offset]] = day_name($i_offset);
       }
-      $params = array('name'     => 'month_relative_day',
-                      'value'    => $month_relative_day,
-                      'disabled' => $disabled,
-                      'options'  => $options);
+      $params = array('name'       => 'month_relative_day',
+                      'value'      => $month_relative_day,
+                      'disabled'   => $disabled,
+                      'options'    => $options,
+                      'attributes' => array('aria-label="' . htmlspecialchars(get_vocab('a11y_month_weekday')) . '"'));
       generate_select($params);
       echo "</fieldset>\n";
       

@@ -739,3 +739,6 @@ $vocab["a11y_day"] = "Dag";
 $vocab["a11y_month"] = "Månad";
 $vocab["a11y_year"] = "År";
 $vocab["a11y_map_alt"] = "Karta över grupprummen";
+$vocab["a11y_month_day"] = "Dag i månaden";
+$vocab["a11y_month_ord"] = "Vilken i månaden";
+$vocab["a11y_month_weekday"] = "Veckodag";

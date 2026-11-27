@@ -1380,7 +1380,7 @@ div#trailer {border-top: 1px solid <?php echo $trailer_border_color ?>;
 #trailer span.hidden {font-weight: normal; 
     background-color: <?php echo $body_background_color ?>;  /* hack: only necessary for IE6 to prevent blurring with opacity */
     opacity: 0.5}  /* if you change this value, change it in the IE sheets as well */
-#trailer .current a {color: <?php echo $highlight_font_color ?>}
+#trailer .current a {color: #d6005a}  /* KTH: mörkare rosa, kontrast 5,2:1 mot vitt (tidigare $highlight_font_color = 3,9:1) */
 
 div#simple_trailer {clear: both; text-align: center; padding-top: 1.0em; padding-bottom: 2.0em}
 #simple_trailer a {padding: 0 1.0em 0 1.0em}

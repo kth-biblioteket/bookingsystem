@@ -93,10 +93,12 @@ function generate_trailer()
         $str = "<a href=\"day.php?year=$cyear&amp;month=$cmonth&amp;day=$cday$params\">" . $str . "</a>";
       }
     
-      // and if it's the current day, add square brackets and set the class
+      // and if it's the current day, mark it and set the class
       if ($i == 0)
       {
-        $str = "[ " . $str . " ]";
+        // KTH tillgänglighet: hakparenteserna visades som vit text på vit bakgrund (kontrast 1:1) och är borttagna.
+        // Den aktuella dagen markeras i stället med aria-current på länken.
+        $str = preg_replace('/^<a /', '<a aria-current="true" ', $str);
         if (empty($class))
         {
           $class = "current";
@@ -155,12 +157,12 @@ function generate_trailer()
       }
       if ($i == 0)
       {
-        $output .= "<span class=\"current\">\n[ ";
+        $output .= "<span class=\"current\">\n";
       }
-      $output .= "  <a href=\"week.php?year=$hyear&amp;month=$hmonth&amp;day=$hday$params\">$str</a>\n";
+      $output .= "  <a href=\"week.php?year=$hyear&amp;month=$hmonth&amp;day=$hday$params\"" . (($i == 0) ? ' aria-current="true"' : '') . ">$str</a>\n";
       if ($i == 0)
       {
-        $output .= "]</span>\n";
+        $output .= "</span>\n";
       }
     }
     $output .= "</div>\n";
@@ -197,12 +199,12 @@ function generate_trailer()
       }
       if ($i == 0)
       {
-        $output .= "<span class=\"current\">\n[ ";
+        $output .= "<span class=\"current\">\n";
       }
-      $output .= "  <a href=\"month.php?year=$cyear&amp;month=$cmonth&amp;day=$cday$params\">$str</a>\n";
+      $output .= "  <a href=\"month.php?year=$cyear&amp;month=$cmonth&amp;day=$cday$params\"" . (($i == 0) ? ' aria-current="true"' : '') . ">$str</a>\n";
       if ($i == 0)
       {
-        $output .= "]</span>\n";
+        $output .= "</span>\n";
       }
     }
     $output .= "</div>\n";  // end of links div

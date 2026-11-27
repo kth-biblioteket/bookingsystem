@@ -749,3 +749,6 @@ $vocab["a11y_day"] = "Day";
 $vocab["a11y_month"] = "Month";
 $vocab["a11y_year"] = "Year";
 $vocab["a11y_map_alt"] = "Map of the group study rooms";
+$vocab["a11y_month_day"] = "Day of the month";
+$vocab["a11y_month_ord"] = "Which in the month";
+$vocab["a11y_month_weekday"] = "Weekday";
