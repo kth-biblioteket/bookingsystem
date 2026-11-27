@@ -14,9 +14,21 @@ if ($use_strict)
 
 // Set the default values for datepicker
 ?>
+<?php
+// KTH tillgänglighet: jQuery UI ritar om kalenderns månads- och årsval vid varje månadsbyte och ger dem inget
+// namn.  Sätt namnet efter varje ritning.  (Definieras på översta nivån så att både $.datepicker.setDefaults()
+// och koden som skapar datumfälten kan anropa den.)
+?>
+var labelCalendarSelects = function() {
+  $('#ui-datepicker-div .ui-datepicker-month').attr('aria-label', "<?php echo addslashes(get_vocab('a11y_month')) ?>");
+  $('#ui-datepicker-div .ui-datepicker-year').attr('aria-label', "<?php echo addslashes(get_vocab('a11y_year')) ?>");
+};
+
 $(function() {
 
   $.datepicker.setDefaults({
+    beforeShow: function() {setTimeout(labelCalendarSelects, 0);},
+    onChangeMonthYear: function() {setTimeout(labelCalendarSelects, 0);},
     showOtherMonths: true,
     selectOtherMonths: true,
     changeMonth: true,
@@ -136,9 +148,14 @@ init = function() {
         }
       }
       <?php // Finally the main datepicker field ?>
+      <?php // KTH tillgänglighet: fältet skapas här och saknade namn.  Prefixet (start_, end_, rep_end_) avgör vilket. ?>
+      var datepickerLabels = {'start_':   "<?php echo addslashes(get_vocab('start')) ?>",
+                              'end_':     "<?php echo addslashes(get_vocab('end')) ?>",
+                              'rep_end_': "<?php echo addslashes(get_vocab('rep_end_date')) ?>"};
       $('<input>').attr('class', 'date')
                   .attr('type', 'text')
                   .attr('id', baseId)
+                  .attr('aria-label', datepickerLabels[prefix] || "<?php echo addslashes(get_vocab('date')) ?>")
 				  .attr('readOnly', true) <?php // KTH ?>
                   .datepicker({altField: '#' + baseId + '_alt',
                                disabled: disabled,
@@ -158,6 +175,7 @@ init = function() {
             datepickerSelect(inst, formId);
           });
       }
+      labelCalendarSelects();
       
       <?php
       // Set the visibility to 'inherit' rather than 'visible' because the parent

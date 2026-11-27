@@ -2238,3 +2238,7 @@ div.date_now a, div.date_before a ,div.date_after a   {
 
 */
 /* KTH Alla @media ligger i style.inc*/
+
+/* KTH tillgänglighet: Bootstraps .btn-success (#28a745) ger vit text med kontrast 3,1:1.  Mörkare grön ger 5,1:1 (AA kräver 4,5:1). */
+.btn.btn-success {color: #fff; background-color: #1e7e34; border-color: #1e7e34}
+.btn.btn-success:hover, .btn.btn-success:focus {color: #fff; background-color: #155d27; border-color: #155d27}
