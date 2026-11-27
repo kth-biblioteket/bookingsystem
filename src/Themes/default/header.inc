@@ -28,7 +28,7 @@ function print_theme_header_noauth($day, $month, $year, $area, $room) {
 
 ?>
 
-<html>
+<html lang="<?php echo (isset($mrbslang) && $mrbslang == 'sv') ? 'sv' : 'en'; ?>">
 	<head>
 		<meta charset="<?php echo get_charset(); ?>">
 		<?php 
@@ -239,7 +239,7 @@ function print_theme_header($day, $month, $year, $area, $room) {
 	}
 ?>
 
-<html>
+<html lang="<?php echo (isset($mrbslang) && $mrbslang == 'sv') ? 'sv' : 'en'; ?>">
 	<head>
 		<meta charset="<?php echo get_charset(); ?>">
 		<?php 

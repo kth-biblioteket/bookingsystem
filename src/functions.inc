@@ -166,6 +166,23 @@ function print_simple_header()
   $done_header = TRUE; 
 }
 
+// KTH tillgänglighet: lägg till alt-text på <img> som saknar alt-attribut (t.ex. kartbilden i area_map_html).
+// Innehållet i databasfältet ändras inte, bara det som skrivs ut.
+function add_missing_img_alt($html, $alt)
+{
+  if (!is_string($html) || $html === '')
+  {
+    return $html;
+  }
+  return preg_replace_callback('/<img\b([^>]*)>/i', function ($m) use ($alt) {
+    if (preg_match('/\balt\s*=/i', $m[1]))
+    {
+      return $m[0];
+    }
+    return '<img alt="' . htmlspecialchars($alt) . '"' . $m[1] . '>';
+  }, $html);
+}
+
 // 191003
 function print_modal($area,$lang,$area_map,$area_map_image,$area_map_html)
 {
@@ -194,7 +211,7 @@ function print_modal($area,$lang,$area_map,$area_map_image,$area_map_html)
                   <button class=\"close\" type=\"button\" aria-label=\"Close\"><span aria-hidden=\"true\">×</span></button>
                 </div>
                 <div class=\"modal-body\">
-                  <div id=\"modalhtml\">$area_map_html</div>
+                  <div id=\"modalhtml\">" . add_missing_img_alt($area_map_html, get_vocab('a11y_map_alt')) . "</div>
                 </div>
                 <div class=\"modal-footer\">
                   <button class=\"btn btn-primary\" type=\"button\">OK</button>
@@ -1706,10 +1723,11 @@ function genDateSelector($prefix, $day, $month, $year, $form_id='', $disabled=FA
   {
     $options[] = $i;
   }
-  $params = array('name'     => $prefix . 'day',
-                  'options'  => $options,
-                  'value'    => $day,
-                  'disabled' => $disabled);
+  $params = array('name'       => $prefix . 'day',
+                  'options'    => $options,
+                  'value'      => $day,
+                  'disabled'   => $disabled,
+                  'attributes' => array('aria-label="' . htmlspecialchars(get_vocab('a11y_day')) . '"'));
   generate_select($params);
 
   // the month selector
@@ -1722,7 +1740,8 @@ function genDateSelector($prefix, $day, $month, $year, $form_id='', $disabled=FA
                   'options'     => $options,
                   'force_assoc' => TRUE,
                   'value'       => $month,
-                  'disabled'    => $disabled);
+                  'disabled'    => $disabled,
+                  'attributes'  => array('aria-label="' . htmlspecialchars(get_vocab('a11y_month')) . '"'));
   generate_select($params);
 
   // the year selector
@@ -1731,10 +1750,11 @@ function genDateSelector($prefix, $day, $month, $year, $form_id='', $disabled=FA
   {
     $options[] = $i;
   }
-  $params = array('name'     => $prefix . 'year',
-                  'options'  => $options,
-                  'value'    => $year,
-                  'disabled' => $disabled);
+  $params = array('name'       => $prefix . 'year',
+                  'options'    => $options,
+                  'value'      => $year,
+                  'disabled'   => $disabled,
+                  'attributes' => array('aria-label="' . htmlspecialchars(get_vocab('a11y_year')) . '"'));
   generate_select($params);
 
   echo "</span>\n";

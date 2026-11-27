@@ -742,3 +742,10 @@ $vocab["fatal_db_error"]     = "Fatal error: unfortunately the database is not a
 $vocab["fatal_no_tables"]    = "Fatal error: the MRBS tables do not exist or cannot be accessed.";
 $vocab["back"]               = "Back";
 $vocab["close"]              = "Close";
+
+// Tillgänglighet (WAVE/WCAG): etiketter för länkar, datumlistor och kartbilder
+$vocab["a11y_book_slot"] = "Book room %s, %s";
+$vocab["a11y_day"] = "Day";
+$vocab["a11y_month"] = "Month";
+$vocab["a11y_year"] = "Year";
+$vocab["a11y_map_alt"] = "Map of the group study rooms";

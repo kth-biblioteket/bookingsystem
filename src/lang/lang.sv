@@ -732,3 +732,10 @@ $vocab["type.B"]            = "Bokningsbar";
 $vocab["fatal_db_error"]     = "Fatalt fel: Databasen är inte tillgänglig för tillfället!";
 $vocab["back"]               = "Tillbaka";
 $vocab["close"]              = "Stäng";
+
+// Tillgänglighet (WAVE/WCAG): etiketter för länkar, datumlistor och kartbilder
+$vocab["a11y_book_slot"] = "Boka rum %s, %s";
+$vocab["a11y_day"] = "Dag";
+$vocab["a11y_month"] = "Månad";
+$vocab["a11y_year"] = "År";
+$vocab["a11y_map_alt"] = "Karta över grupprummen";

@@ -1054,9 +1054,9 @@ function cell_html($cell, $query_strings, $is_invalid = FALSE, $ajaxuser = NULL)
         if (!$is_invalid || $is_admin)
         {
           $html .= "<div class=\"celldiv slots1\">\n";  // a bookable slot is only one unit high
-          $html .= "<a href=\"edit_entry.php?" . 
-                  (($enable_periods) ? $query_strings['new_periods'] : $query_strings['new_times']) . 
-                  "\">\n"; //KTH
+          $slot_query = ($enable_periods) ? $query_strings['new_periods'] : $query_strings['new_times'];
+          // KTH tillgänglighet: länken saknar text, så rum och tid anges som etikett ("Boka rum 4, torsdag 05 november 09:00")
+          $html .= "<a href=\"edit_entry.php?" . $slot_query . "\" aria-label=\"" . htmlspecialchars(slot_link_label($slot_query)) . "\">\n"; //KTH
           if ($show_plus_link)
           {
             $html .= "<img src=\"images/new.gif\" alt=\"New\" width=\"10\" height=\"10\">\n";
@@ -1135,6 +1135,51 @@ function cell_html($cell, $query_strings, $is_invalid = FALSE, $ajaxuser = NULL)
 // Draw a time cell to be used in the first and last columns of the day and week views
 //    $s                 the number of seconds since the start of the day (nominal - not adjusted for DST)
 //    $url               the url to form the basis of the link in the time cell
+// KTH tillgänglighet: text för länken på en ledig tid, t.ex. "Boka rum 4, torsdag 05 november 09:00".
+// $query_string är samma sträng som används i länken (area=..&room=..&hour=..&minute=..&year=..&month=..&day=.. eller period=..).
+function slot_link_label($query_string)
+{
+  global $enable_periods, $strftime_format, $mrbslang, $tbl_room;
+  static $rooms = array();
+
+  parse_str(html_entity_decode($query_string), $q);
+  $room_id = isset($q['room']) ? (int) $q['room'] : 0;
+  if (!isset($rooms[$room_id]))
+  {
+    $res = sql_query("SELECT room_number, room_name, room_name_english FROM $tbl_room WHERE id=$room_id");
+    $row = ($res !== FALSE) ? sql_row_keyed($res, 0) : FALSE;
+    $name = '';
+    if (is_array($row))
+    {
+      $name = ($row['room_number'] != '') ? $row['room_number']
+            : ((isset($mrbslang) && $mrbslang == 'en' && $row['room_name_english'] != '') ? $row['room_name_english'] : $row['room_name']);
+    }
+    $rooms[$room_id] = $name;
+  }
+
+  $when = '';
+  if (isset($q['year']) && isset($q['month']) && isset($q['day']))
+  {
+    $when = utf8_strftime('%A %d %B', mktime(12, 0, 0, (int) $q['month'], (int) $q['day'], (int) $q['year']));
+  }
+  if ($enable_periods && isset($q['period']))
+  {
+    $periods = array();
+    $area_id = isset($q['area']) ? (int) $q['area'] : 0;
+    get_periods($area_id, $periods);
+    $time = isset($periods[(int) $q['period']]) ? $periods[(int) $q['period']] : '';
+  }
+  elseif (isset($q['hour']) && isset($q['minute']))
+  {
+    $time = sprintf('%02d:%02d', ((int) $q['hour']) % 24, (int) $q['minute']);
+  }
+  else
+  {
+    $time = '';
+  }
+  return get_vocab('a11y_book_slot', $rooms[$room_id], trim($when . ' ' . $time));
+}
+
 function time_cell_html($s, $url)
 {
   global $enable_periods, $periods;

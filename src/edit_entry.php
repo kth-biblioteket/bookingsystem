@@ -193,6 +193,8 @@ function genSlotSelector($area, $id, $name, $current_s, $display_none=FALSE, $di
   {
     $attributes[] = 'style="display: none"';
   }
+  // KTH tillgänglighet: listan saknar <label for>, så ge den ett tillgängligt namn ("Start" / "Slut")
+  $attributes[] = 'aria-label="' . htmlspecialchars(get_vocab((strpos($name, 'end') === 0) ? 'end' : 'start')) . '"';
   
   // Build the options
   $options = array();
