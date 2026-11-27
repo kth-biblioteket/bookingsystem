@@ -141,7 +141,7 @@ $is_admin = (authGetUserLevel($user) >= 2);
 // All pages
 ?>
 <script type="text/javascript" src="js/functions.js.php?<?php echo $standard_query_string ?>"></script>
-<script type="text/javascript" src="js/datepicker.js.php?<?php echo $standard_query_string ?>"></script>
+<script type="text/javascript" src="js/datepicker.js.php?<?php echo $standard_query_string ?>&ver=<?php echo @filemtime(dirname(__FILE__) . '/js/datepicker.js.php'); ?>"></script>
 <script type="text/javascript" src="js/general.js.php?<?php echo $standard_query_string ?>&ver=<?php echo uniqid(); ?>"></script>
 <?php // KTH Counter, floatthead ?>
 <script type="text/javascript" src="jquery/jquery.plugin.min.js"></script>
