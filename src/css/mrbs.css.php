@@ -264,7 +264,7 @@ div#dwm_header.screenonly {
 }
 div#dwm_areas, div#dwm_rooms  {float: left; margin-right: 2.0em}
 /* KTH Blå på rubrik-länkar*/
-div#dwm_areas a, div#dwm_rooms a, div#more_info a {color: #24a0d8; font-weight: normal;text-decoration: none;}
+div#dwm_areas a, div#dwm_rooms a, div#more_info a {color: #0b6a9c; font-weight: normal;text-decoration: none;}
 #dwm_header h3 {font-size: small; font-weight: normal; text-decoration: underline; 
     margin-top: 0; margin-bottom: 0.5em; padding-bottom: 0}
 #dwm_header ul {
