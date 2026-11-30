@@ -1154,7 +1154,8 @@ function slot_link_label($query_string)
       $name = ($row['room_number'] != '') ? $row['room_number']
             : ((isset($mrbslang) && $mrbslang == 'en' && $row['room_name_english'] != '') ? $row['room_name_english'] : $row['room_name']);
     }
-    $rooms[$room_id] = $name;
+    // Rumsnamn kan innehålla HTML (t.ex. flaggbilder): bara ren text i aria-label
+    $rooms[$room_id] = trim(html_entity_decode(strip_tags($name), ENT_QUOTES, 'UTF-8'));
   }
 
   $when = '';

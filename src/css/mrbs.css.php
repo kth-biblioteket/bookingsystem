@@ -351,6 +351,8 @@ table.dwm_main {
 .dwm_main th a:hover   {color: <?php echo $anchor_hover_color_header ?>;   text-decoration:underline; font-weight: normal}
 /* KTH dagens datum till annan färg*/
 .dwm_main th.today {background-color: #1954A6;}
+/* KTH tillgänglighet: länken i dagens rubrik ska vara vit mot den mörkare blå (annars svart på mörkblå, 2,9:1) */
+.dwm_main th.today a:link, .dwm_main th.today a:visited, .dwm_main th.today a:hover {color: #fff !important}
 
 .dwm_main#week_main th.first_last {vertical-align: bottom}
 /* KTH */
@@ -1713,7 +1715,8 @@ table.dwm_main {
 }
 
 .dwm_main .first_last {
-  background: linear-gradient(to bottom left, #6298d2 50%, <?php echo $color_blue_kth; ?> 51%);
+  /* KTH tillgänglighet: mörkare övre del så vit text 'Day' får minst 4,5:1 (#3a72ae = 5,0:1) */
+  background: linear-gradient(to bottom left, #3a72ae 50%, <?php echo $color_blue_kth; ?> 51%);
 	color: #fff;
 }
 
@@ -2238,6 +2241,10 @@ div.date_now a, div.date_before a ,div.date_after a   {
 
 */
 /* KTH Alla @media ligger i style.inc*/
+
+/* KTH tillgänglighet: Bootstraps .btn-primary (#007bff) ger vit text med kontrast 4,0:1 (markerat rum i rumslistan). #0062cc ger 5,8:1. */
+.btn.btn-primary {color: #fff; background-color: #0062cc; border-color: #0062cc}
+.btn.btn-primary:hover, .btn.btn-primary:focus {color: #fff; background-color: #004c99; border-color: #004c99}
 
 /* KTH tillgänglighet: Bootstraps .btn-success (#28a745) ger vit text med kontrast 3,1:1.  Mörkare grön ger 5,1:1 (AA kräver 4,5:1). */
 .btn.btn-success {color: #fff; background-color: #1e7e34; border-color: #1e7e34}
